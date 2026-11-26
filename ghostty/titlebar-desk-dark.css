@@ -1,0 +1,32 @@
+/* Ghostty top bar — DEsk paper by lamplight. Live-tweak: GTK_DEBUG=interactive ghostty */
+headerbar {
+  border-bottom: 2px solid alpha(#d9a860, 0.55);
+  box-shadow: none;
+}
+headerbar windowtitle .title {
+  font-weight: 700;
+  color: #e6d9bf;
+}
+headerbar windowtitle .subtitle {
+  color: #d9a860;
+  font-style: italic;
+}
+tabbar tab {
+  border-radius: 8px;
+  margin: 3px 2px;
+  color: #ad9e83;
+}
+tabbar tab:selected {
+  background-color: alpha(#d9a860, 0.20);
+  color: #f3e9d4;
+  box-shadow: inset 0 -2px #d9a860;
+}
+tabbar tab:hover:not(:selected) {
+  background-color: alpha(#e6d9bf, 0.07);
+}
+headerbar windowcontrols button {
+  color: #d9a860;
+}
+headerbar windowcontrols button:hover {
+  color: #e58570;
+}

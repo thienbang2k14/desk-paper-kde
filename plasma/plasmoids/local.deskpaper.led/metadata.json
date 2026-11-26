@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "System Information",
+        "Description": "Red LED instrument display: clock, date and CPU / RAM / GPU / network readouts",
+        "Icon": "clock",
+        "Id": "local.deskpaper.led",
+        "License": "CC0-1.0",
+        "Name": "Desk LED Display",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

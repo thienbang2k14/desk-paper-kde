@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Desk Theme: Day / Night
+Name[vi]=Desk Theme: Sáng / Tối
+Comment=Switch the Desk Paper look between light and dark
+Comment[vi]=Chuyển giao diện Desk Paper giữa sáng và tối
+Exec=@HOME@/.local/bin/desk-theme toggle
+Icon=weather-clear-night
+Categories=Utility;Settings;
+Keywords=dark;light;theme;night;day;
+StartupNotify=false
+X-KDE-Shortcuts=Meta+Shift+T

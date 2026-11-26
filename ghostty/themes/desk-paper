@@ -1,0 +1,29 @@
+# DEsk Paper — paper, ink and brass, after DEsk's own GTK theme
+background = #fbf7ee
+foreground = #2b2116
+cursor-color = #a8783a
+cursor-text = #fffaf0
+selection-background = #e6d3ab
+selection-foreground = #2b2116
+# inks: black, red, green, ochre, blue, violet, teal, pencil
+palette = 0=#2b2116
+palette = 1=#b23a2a
+palette = 2=#3f7a4a
+palette = 3=#b9731c
+palette = 4=#2f5d8a
+palette = 5=#7d4a7a
+palette = 6=#2f7a78
+palette = 7=#7d6f5a
+palette = 8=#5c4d3a
+palette = 9=#c94a38
+palette = 10=#4f8f5a
+palette = 11=#a8783a
+palette = 12=#3f72a8
+palette = 13=#96609a
+palette = 14=#3a908e
+palette = 15=#9a8b72
+# everything else that differs between day and night lives here too
+background-image = @GHOSTTY_DIR@/desk/ruled.png
+window-titlebar-background = #efe2c6
+window-titlebar-foreground = #2e2318
+gtk-custom-css = @GHOSTTY_DIR@/titlebar-desk.css

@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "local" } ],
+        "Description": "Wooden desk drawer dock, LED instrument top bar",
+        "Id": "DeskPaper",
+        "License": "CC0-1.0",
+        "Name": "Desk Paper",
+        "Version": "2.0"
+    },
+    "X-Plasma-API": "5.0"
+}

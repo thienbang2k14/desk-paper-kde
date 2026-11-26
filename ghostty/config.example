@@ -1,0 +1,28 @@
+# Desk Paper for Ghostty — add these lines to ~/.config/ghostty/config
+# (install.sh --ghostty installs the theme files, the CSS and the ruled-paper images).
+
+# A handwriting-like face makes the page; any font works.
+font-family = MonaspiceRn Nerd Font
+font-size = 13
+adjust-cell-height = 12%
+
+# Day / night follow the desktop colour scheme (switch with: desk-theme toggle).
+# The theme files also set the ruled-paper image, the title-bar colours and the GTK CSS.
+theme = light:desk-paper,dark:desk-paper-dark
+
+# Ruled lines + red margin. The tile is 24 px tall = one text row at font-size 13 with
+# adjust-cell-height 12% on a scale-1 screen. Change either and the lines drift: remake the
+# two images in desk/ with the new row height (see README, "Ruled paper").
+background-image-fit = none
+background-image-position = top-left
+background-image-repeat = true
+background-opacity = 1
+window-padding-x = 30,10
+window-padding-y = 8
+window-padding-balance = false
+
+window-theme = ghostty
+gtk-titlebar-style = tabs
+gtk-toolbar-style = raised-border
+cursor-style = bar
+cursor-style-blink = false

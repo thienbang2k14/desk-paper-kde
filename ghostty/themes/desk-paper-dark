@@ -1,0 +1,29 @@
+# DEsk Paper Dark — the same desk by lamplight: warm charcoal page, cream ink, soft brass
+background = #1d1814
+foreground = #e6d9bf
+cursor-color = #d9a860
+cursor-text = #1d1814
+selection-background = #4a3b28
+selection-foreground = #f3e9d4
+# inks, lightened and softened for a dark page
+palette = 0=#2a231d
+palette = 1=#e07a66
+palette = 2=#86c191
+palette = 3=#e3a85a
+palette = 4=#7fa8d0
+palette = 5=#c9a0c6
+palette = 6=#74bdb8
+palette = 7=#cbbd9f
+palette = 8=#8f8068
+palette = 9=#f09582
+palette = 10=#a3d6ab
+palette = 11=#f0c078
+palette = 12=#9cc0e4
+palette = 13=#dcb8da
+palette = 14=#93d3ce
+palette = 15=#f3e9d4
+# everything else that differs between day and night lives here too
+background-image = @GHOSTTY_DIR@/desk/ruled-dark.png
+window-titlebar-background = #332a22
+window-titlebar-foreground = #e6d9bf
+gtk-custom-css = @GHOSTTY_DIR@/titlebar-desk-dark.css
