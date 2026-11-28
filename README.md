@@ -106,11 +106,13 @@ The night palette is not an inversion of the day one. It follows the usual dark-
 
 ## Customising
 
-**GPU meters.** The stats display shows the sensors `gpu0` and `gpu1` as `GPU0` / `GPU1`.
-To rename them or drop one, edit `plasma/plasmoids/local.deskpaper.led/contents/ui/main.qml`
-(search for `GPU0`). To hide both, change the default of `showGpu` to `false` in
-`contents/config/main.xml` (the widget has no settings page yet). Then re-run `./install.sh`
-and restart Plasma: `systemctl --user restart plasma-plasmashell`.
+**GPU meters.** The stats display finds the GPUs itself: a machine with only an integrated
+GPU gets one meter, `GPU`; one with two gets `GPU0` / `GPU1`. A GPU whose driver reports no
+usage figure to KDE's system monitor gets no meter. To rename them, edit
+`plasma/plasmoids/local.deskpaper.led/contents/ui/main.qml` (search for `GPU0`). To hide them
+all, change the default of `showGpu` to `false` in `contents/config/main.xml` (the widget has
+no settings page yet). Then re-run `./install.sh` and restart Plasma:
+`systemctl --user restart plasma-plasmashell`.
 
 **Widget modes.** `mode` is one of `clock`, `stats`, `island` (a housing drawn under the next
 `span` widgets), `gap`, `night`. `plasma/layout.js` shows how the bar is assembled from them.

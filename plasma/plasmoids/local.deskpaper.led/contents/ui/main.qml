@@ -32,8 +32,8 @@ PlasmoidItem {
     readonly property var groups: ({
         "cpu":  { title: "CPU",  ids: ["cpu/all/usage", "cpu/all/averageTemperature", "cpu/all/maximumTemperature", "cpu/all/averageFrequency", "cpu/all/maximumFrequency", "cpu/loadaverages/loadaverage1", "cpu/loadaverages/loadaverage5", "cpu/loadaverages/loadaverage15", "cpu/all/coreCount", "cpu/all/cpuCount"] },
         "ram":  { title: "MEMORY", ids: ["memory/physical/usedPercent", "memory/physical/used", "memory/physical/application", "memory/physical/cache", "memory/physical/free", "memory/physical/total", "memory/swap/used", "memory/swap/total"] },
-        "gpu0": { title: "GPU 0", ids: ["gpu/gpu0/usage", "gpu/gpu0/usedVram", "gpu/gpu0/totalVram", "gpu/gpu0/temperature", "gpu/gpu0/power", "gpu/gpu0/coreFrequency", "gpu/gpu0/memoryFrequency"] },
-        "gpu1": { title: "GPU 1", ids: ["gpu/gpu1/usage", "gpu/gpu1/usedVram", "gpu/gpu1/totalVram", "gpu/gpu1/temperature", "gpu/gpu1/power", "gpu/gpu1/coreFrequency", "gpu/gpu1/memoryFrequency"] },
+        "gpu0": { title: "GPU 0", nameId: "gpu/gpu0/name", ids: ["gpu/gpu0/usage", "gpu/gpu0/usedVram", "gpu/gpu0/totalVram", "gpu/gpu0/temperature", "gpu/gpu0/power", "gpu/gpu0/coreFrequency", "gpu/gpu0/memoryFrequency"] },
+        "gpu1": { title: "GPU 1", nameId: "gpu/gpu1/name", ids: ["gpu/gpu1/usage", "gpu/gpu1/usedVram", "gpu/gpu1/totalVram", "gpu/gpu1/temperature", "gpu/gpu1/power", "gpu/gpu1/coreFrequency", "gpu/gpu1/memoryFrequency"] },
         "net":  { title: "NETWORK", ids: ["network/all/download", "network/all/upload", "network/all/totalDownload", "network/all/totalUpload"] }
     })
 
@@ -337,6 +337,10 @@ PlasmoidItem {
             Sensors.Sensor { id: gpu1; sensorId: "gpu/gpu1/usage";              updateRateLimit: 1500 }
             Sensors.Sensor { id: down; sensorId: "network/all/download";        updateRateLimit: 1500 }
             Sensors.Sensor { id: up;   sensorId: "network/all/upload";          updateRateLimit: 1500 }
+            // a GPU the machine does not have (or whose driver reports no usage) never
+            // becomes Ready, so its meter is left out: one GPU shows as "GPU", two as GPU0 / GPU1
+            readonly property bool has0: gpu0.status === Sensors.Sensor.Ready
+            readonly property bool has1: gpu1.status === Sensors.Sensor.Ready
 
             Housing {
                 id: shouse
@@ -359,8 +363,8 @@ PlasmoidItem {
 
                 Meter { label: "CPU";  what: "cpu";  value: cpu.value  || 0; h: sc.gh }
                 Meter { label: "RAM";  what: "ram";  value: ram.value  || 0; h: sc.gh }
-                Meter { label: "GPU0"; what: "gpu0"; value: gpu0.value || 0; h: sc.gh; visible: root.cfg.showGpu }
-                Meter { label: "GPU1"; what: "gpu1"; value: gpu1.value || 0; h: sc.gh; visible: root.cfg.showGpu }
+                Meter { label: sc.has1 ? "GPU0" : "GPU"; what: "gpu0"; value: gpu0.value || 0; h: sc.gh; visible: root.cfg.showGpu && sc.has0 }
+                Meter { label: sc.has0 ? "GPU1" : "GPU"; what: "gpu1"; value: gpu1.value || 0; h: sc.gh; visible: root.cfg.showGpu && sc.has1 }
                 MouseArea {
                     id: netArea
                     visible: root.cfg.showNet
@@ -397,6 +401,8 @@ PlasmoidItem {
             Layout.preferredHeight: detailCol.implicitHeight + Kirigami.Units.gridUnit * 2
             Layout.maximumHeight: detailCol.implicitHeight + Kirigami.Units.gridUnit * 2
 
+            // a GPU's popup is headed by the device's own name when the driver gives one
+            Sensors.Sensor { id: devName; sensorId: sf.group.nameId || "" }
             Glass { anchors.fill: parent; anchors.margins: Kirigami.Units.smallSpacing }
             ColumnLayout {
                 id: detailCol
@@ -407,8 +413,9 @@ PlasmoidItem {
                 layer.effect: Glow {}
 
                 Text {
-                    text: sf.group.title; color: root.lit
+                    text: (sf.group.nameId && devName.value ? String(devName.value) : sf.group.title).toUpperCase(); color: root.lit
                     font.family: root.seg14; font.pixelSize: Kirigami.Units.gridUnit * 0.95
+                    Layout.fillWidth: true; elide: Text.ElideRight
                     Layout.bottomMargin: Kirigami.Units.smallSpacing
                 }
                 Rectangle { Layout.fillWidth: true; height: 1; color: root.dim; opacity: 0.6 }

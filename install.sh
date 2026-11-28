@@ -78,6 +78,11 @@ if [ -n "$BREEZE" ]; then
   ln -sfn "$BREEZE" "$I/b"
   [ -f "$BREEZE/preferences/32/preferences-system-bluetooth-symbolic.svg" ] &&
     ln -sfn "$BREEZE/preferences/32/preferences-system-bluetooth-symbolic.svg" "$I/override/preferences-system-bluetooth.svg"
+  # MacTahoe files these action icons under apps/ as colour pictures, which
+  # would win over the Breeze line icons used by the menu and toolbars.
+  for n in system-suspend-hibernate system-hibernate debug-run tools-check-spelling; do
+    [ -f "$BREEZE/actions/22/$n.svg" ] && ln -sfn "$BREEZE/actions/22/$n.svg" "$I/override/$n.svg"
+  done
 else
   warn "Breeze icons not found; install your distro's breeze-icon-theme package."
 fi
