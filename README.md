@@ -14,6 +14,7 @@ turns the lamp down and switches everything to a matching night look.
 | --- | --- |
 | ![Desktop, day](docs/screenshots/desktop-day.png) | ![Desktop, night](docs/screenshots/desktop-night.png) |
 | ![Ghostty, day](docs/screenshots/ghostty-day.png) | ![Ghostty, night](docs/screenshots/ghostty-night.png) |
+| ![Login screen, day](docs/screenshots/login-day.png) | ![Login screen, night](docs/screenshots/login-night.png) |
 
 The colour app icons in the screenshots are [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme),
 which is optional and not part of this repository.
@@ -28,7 +29,7 @@ which is optional and not part of this repository.
 | **Wallpapers** | The same procedurally drawn wooden desk, by day and by lamplight |
 | **Icon theme** `DeskPaper` | A thin wrapper: MacTahoe colour icons if you have them, Breeze line icons for everything symbolic (they recolour for both paper windows and the dark bar) |
 | **`desk-theme`** | Switches colours, wallpaper and terminal between day and night |
-| **Login screen** *(optional)* | The same desk and night colours on the SDDM login screen |
+| **Login screen** *(optional)* | The same desk and colours on the SDDM login screen, following day and night |
 | **Ghostty theme** *(optional)* | Ruled notebook page, day and night, switching live with the desktop |
 | **powerlevel10k overlay** *(optional)* | Prompt colours as inks, following day / night |
 
@@ -78,16 +79,22 @@ After `--apply`, log out and in once so every app picks up the icon theme.
 sudo ./sddm/install.sh           # undo with: sudo ./sddm/install.sh remove
 ```
 
-For SDDM only. It puts the wooden desk and Desk Paper's night colours on Breeze's login
-screen, which it copies from your system, and it shows at the next logout or restart. The
-desk follows day and night: `desk-theme` updates its picture. If SDDM has no picture for
-you, a paper disc with your initial is made; an existing one is never replaced.
+For SDDM only. It puts the wooden desk and Desk Paper's colours on Breeze's login screen,
+which it copies from your system, and it shows at the next logout or restart. The screen
+follows day and night: `desk-theme` updates its picture and its colours, so you log in to
+the look you left. If SDDM has no picture for you, a paper disc with your initial is made;
+an existing one is never replaced.
 
 This is the one part that writes outside your home directory:
 `/usr/share/sddm/themes/desk-paper`, `/usr/share/plasma/desktoptheme/desk-paper-login`,
 `/usr/share/sddm/faces/<you>.face.icon`, `/etc/sddm.conf.d/10-desk-paper.conf`,
 `/usr/local/share/desk-paper-login`, and `kdeglobals` and `plasmarc` in the `sddm` user's
 `.config` (earlier copies are kept and put back by `remove`).
+
+`/usr/local/share/desk-paper-login` holds the picture and the colours and belongs to the
+user who ran `sudo`, which is how `desk-theme` can change them without root. The `sddm`
+user's `kdeglobals` is a link to a file in it, so whoever owns that folder decides the
+login screen's colours.
 
 ## Day and night
 

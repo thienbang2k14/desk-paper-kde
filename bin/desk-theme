@@ -3,6 +3,7 @@
 #   colour scheme  -> Qt/KDE apps, window frames, GTK apps, and (through the desktop portal)
 #                     Ghostty, Chrome and anything else that follows "prefer dark"
 #   wallpaper      -> the same wooden desk, lamp-lit at night
+#   login screen   -> the SDDM screen from sddm/install.sh, if you installed it
 #   mode file      -> ~/.config/desk-theme/mode, read by the zsh prompt and the top-bar clock popup
 # The top bar and dock are dark instruments already and stay as they are.
 set -u
@@ -15,13 +16,21 @@ case "${1:-toggle}" in
   status)     echo "$cur"; exit 0 ;;
   *)          echo "usage: desk-theme [light|dark|toggle|status]" >&2; exit 2 ;;
 esac
-if [ "$want" = dark ]; then scheme=DeskPaperDark; wall="$walls/wood-desk-night.jpg"
-else                        scheme=DeskPaper;     wall="$walls/wood-desk.jpg"; fi
+if [ "$want" = dark ]; then scheme=DeskPaperDark; wall="$walls/wood-desk-night.jpg"; icons=breeze-dark
+else                        scheme=DeskPaper;     wall="$walls/wood-desk.jpg";       icons=breeze; fi
 mkdir -p "$(dirname "$state")"
 echo "$want" > "$state"
 plasma-apply-colorscheme "$scheme" >/dev/null 2>&1
 plasma-apply-wallpaperimage "$wall" >/dev/null 2>&1
-# The SDDM login screen (sddm/install.sh), if installed, shows the same desk; it reads its picture from here.
+# The SDDM login screen (sddm/install.sh), if installed, shows the same desk in the same
+# colours; it reads its picture and its colours from here.
 login=/usr/local/share/desk-paper-login
-[ -w "$login" ] && cp -f "$wall" "$login/background.jpg"
+colours="$HOME/.local/share/color-schemes/$scheme.colors"
+if [ -w "$login" ]; then
+  cp -f "$wall" "$login/background.jpg"
+  if [ -r "$colours" ]; then
+    cp -f "$colours" "$login/colors"
+    { cat "$colours"; printf '\n[Icons]\nTheme=%s\n' "$icons"; } > "$login/kdeglobals"
+  fi
+fi
 echo "$want"

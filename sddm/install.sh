@@ -3,7 +3,8 @@
 #   sudo ./sddm/install.sh           install it; shows at the next logout or restart
 #   sudo ./sddm/install.sh remove    go back to the screen you had
 # It is Breeze's login screen, copied from your system, with the wooden desk behind it and
-# Desk Paper's night colours. Nothing outside the paths listed below is touched.
+# Desk Paper's colours, by day or by night as the desktop was left. Nothing outside the
+# paths listed below is touched.
 set -eu
 src=$(cd "$(dirname "$0")" && pwd)
 repo=$(dirname "$src")
@@ -19,7 +20,8 @@ sddmhome=$(getent passwd sddm | cut -d: -f6)
 
 breeze=/usr/share/sddm/themes/breeze
 theme=$D/usr/share/sddm/themes/desk-paper
-login=$D/usr/local/share/desk-paper-login
+state=/usr/local/share/desk-paper-login   # the day / night part, which desk-theme rewrites
+login=$D$state
 conf=$D/etc/sddm.conf.d/10-desk-paper.conf
 face=$D/usr/share/sddm/faces/$owner.face.icon
 plasma=$D/usr/share/plasma/desktoptheme/desk-paper-login
@@ -47,24 +49,30 @@ install -m 644 "$breeze"/*.qml "$breeze"/*.svg "$theme/"
 [ -f "$breeze/faces/.face.icon" ] && install -m 644 "$breeze/faces/.face.icon" "$theme/faces/.face.icon"
 install -m 644 "$src/theme.conf" "$src/metadata.desktop" "$theme/"
 
-# 2. its picture of the desk, in a folder the desk-theme command may write to, so the login
-#    screen follows day and night
-install -d -o "$owner" -g "$(id -gn "$owner")" "$login"
+# 2. the part that changes with day and night: the picture of the desk and the colours, in
+#    a folder that belongs to you, so the desk-theme command can rewrite them without root
+grp=$(id -gn "$owner")
+install -d -o "$owner" -g "$grp" "$login"
 mode=$(cat "$home/.config/desk-theme/mode" 2>/dev/null || echo light)
-[ "$mode" = dark ] && wall=wood-desk-night.jpg || wall=wood-desk.jpg
-install -m 644 -o "$owner" -g "$(id -gn "$owner")" "$repo/wallpapers/DeskPaper/$wall" "$login/background.jpg"
+if [ "$mode" = dark ]; then wall=wood-desk-night.jpg; scheme=DeskPaperDark; icons=breeze-dark
+else                        wall=wood-desk.jpg;       scheme=DeskPaper;     icons=breeze; fi
+install -m 644 -o "$owner" -g "$grp" "$repo/wallpapers/DeskPaper/$wall" "$login/background.jpg"
+install -m 644 -o "$owner" -g "$grp" "$repo/color-schemes/$scheme.colors" "$login/colors"
+{ cat "$repo/color-schemes/$scheme.colors"; printf '\n[Icons]\nTheme=%s\n' "$icons"; } > "$login/kdeglobals"
+chown "$owner:$grp" "$login/kdeglobals"; chmod 644 "$login/kdeglobals"
 
-# 3. the greeter's colours (it runs as the sddm user and reads that user's settings)
+# 3. the greeter's colours: it runs as the sddm user and reads that user's settings, which
+#    become a link to the file above. What was there is kept, unless it was ours already.
 install -d -o sddm -g sddm "$D$sddmhome/.config"
-[ -f "$colours" ] && [ ! -f "$colours.before-desk-paper" ] && cp -p "$colours" "$colours.before-desk-paper"
-{ cat "$repo/color-schemes/DeskPaperDark.colors"; printf '\n[Icons]\nTheme=breeze-dark\n'; } > "$colours"
-chown sddm:sddm "$colours"; chmod 644 "$colours"
+if [ -f "$colours" ] && [ ! -L "$colours" ] && [ ! -f "$colours.before-desk-paper" ] &&
+   ! grep -q '^ColorScheme=DeskPaper' "$colours"; then cp -p "$colours" "$colours.before-desk-paper"; fi
+ln -sfn "$state/kdeglobals" "$colours"
 
 # 4. the shapes the greeter draws its fields with take their colours from the Plasma style,
 #    and the stock one is Breeze blue: a style that is only a set of colours (every shape
-#    falls back to the stock one) puts the focus ring in amber
+#    falls back to the stock one) puts the focus ring in amber. Its colours are a link too.
 install -d "$plasma"
-install -m 644 "$repo/color-schemes/DeskPaperDark.colors" "$plasma/colors"
+ln -sfn "$state/colors" "$plasma/colors"
 install -m 644 "$src/plasma-theme/metadata.json" "$plasma/metadata.json"
 [ -f "$plasmarc" ] && [ ! -f "$plasmarc.before-desk-paper" ] && cp -p "$plasmarc" "$plasmarc.before-desk-paper"
 printf '[Theme]\nname=desk-paper-login\n' > "$plasmarc"

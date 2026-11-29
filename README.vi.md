@@ -14,6 +14,7 @@ terminal là một trang vở kẻ dòng. Một lệnh (hoặc một phím) là 
 | --- | --- |
 | ![Màn hình, ngày](docs/screenshots/desktop-day.png) | ![Màn hình, đêm](docs/screenshots/desktop-night.png) |
 | ![Ghostty, ngày](docs/screenshots/ghostty-day.png) | ![Ghostty, đêm](docs/screenshots/ghostty-night.png) |
+| ![Màn hình đăng nhập, ngày](docs/screenshots/login-day.png) | ![Màn hình đăng nhập, đêm](docs/screenshots/login-night.png) |
 
 Icon ứng dụng màu trong ảnh là [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme),
 không bắt buộc và không nằm trong repo này.
@@ -28,7 +29,7 @@ không bắt buộc và không nằm trong repo này.
 | **Hình nền** | Cùng một mặt bàn gỗ (vẽ bằng thuật toán), ban ngày và dưới ánh đèn |
 | **Bộ icon** `DeskPaper` | Lớp bọc mỏng: icon màu MacTahoe nếu máy có, icon nét Breeze cho mọi thứ dạng biểu tượng |
 | **`desk-theme`** | Chuyển màu, hình nền và terminal giữa ngày và đêm |
-| **Màn hình đăng nhập** *(tuỳ chọn)* | Cùng bàn gỗ và màu ban đêm trên màn hình đăng nhập SDDM |
+| **Màn hình đăng nhập** *(tuỳ chọn)* | Cùng bàn gỗ và màu trên màn hình đăng nhập SDDM, đổi theo ngày và đêm |
 | **Theme Ghostty** *(tuỳ chọn)* | Trang vở kẻ dòng, ngày và đêm, đổi ngay theo màn hình |
 | **Lớp màu powerlevel10k** *(tuỳ chọn)* | Màu prompt như màu mực, theo ngày / đêm |
 
@@ -78,15 +79,21 @@ Sau `--apply`, đăng xuất rồi đăng nhập lại một lần để mọi �
 sudo ./sddm/install.sh           # gỡ bằng: sudo ./sddm/install.sh remove
 ```
 
-Chỉ dành cho SDDM. Lệnh này đặt bàn gỗ và màu ban đêm của Desk Paper lên màn hình đăng nhập
-Breeze (chép từ máy bạn), và có hiệu lực ở lần đăng xuất hoặc khởi động lại tiếp theo. Bàn gỗ
-đổi theo ngày và đêm: `desk-theme` cập nhật ảnh nền. Nếu SDDM chưa có ảnh đại diện cho bạn,
-một đĩa giấy mang chữ cái đầu tên đăng nhập được tạo; ảnh có sẵn không bao giờ bị thay.
+Chỉ dành cho SDDM. Lệnh này đặt bàn gỗ và màu của Desk Paper lên màn hình đăng nhập Breeze
+(chép từ máy bạn), và có hiệu lực ở lần đăng xuất hoặc khởi động lại tiếp theo. Màn hình đổi
+theo ngày và đêm: `desk-theme` cập nhật cả ảnh nền lẫn màu, nên bạn đăng nhập vào đúng giao
+diện lúc rời máy. Nếu SDDM chưa có ảnh đại diện cho bạn, một đĩa giấy mang chữ cái đầu tên
+đăng nhập được tạo; ảnh có sẵn không bao giờ bị thay.
 
 Đây là phần duy nhất ghi ra ngoài thư mục home: `/usr/share/sddm/themes/desk-paper`,
 `/usr/share/plasma/desktoptheme/desk-paper-login`, `/usr/share/sddm/faces/<bạn>.face.icon`,
 `/etc/sddm.conf.d/10-desk-paper.conf`, `/usr/local/share/desk-paper-login`, cùng `kdeglobals`
 và `plasmarc` trong `.config` của người dùng `sddm` (bản cũ được giữ lại và `remove` trả về).
+
+Thư mục `/usr/local/share/desk-paper-login` chứa ảnh nền và màu, thuộc về người đã chạy
+`sudo`; nhờ vậy `desk-theme` đổi được chúng mà không cần root. File `kdeglobals` của người
+dùng `sddm` là một liên kết tới file trong thư mục đó, nên ai sở hữu thư mục này thì quyết
+định màu của màn hình đăng nhập.
 
 ## Ngày và đêm
 
