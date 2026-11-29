@@ -1,0 +1,88 @@
+#!/bin/sh
+# Desk Paper — the SDDM login screen (optional; the only part that needs root).
+#   sudo ./sddm/install.sh           install it; shows at the next logout or restart
+#   sudo ./sddm/install.sh remove    go back to the screen you had
+# It is Breeze's login screen, copied from your system, with the wooden desk behind it and
+# Desk Paper's night colours. Nothing outside the paths listed below is touched.
+set -eu
+src=$(cd "$(dirname "$0")" && pwd)
+repo=$(dirname "$src")
+D=${DESTDIR:-}                     # staging root, for packaging and tests
+
+# who the desk belongs to: the person who ran sudo / pkexec, else whoever owns this folder
+if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; then owner=$SUDO_USER
+elif [ -n "${PKEXEC_UID:-}" ]; then owner=$(getent passwd "$PKEXEC_UID" | cut -d: -f1)
+else owner=$(stat -c %U "$src"); fi
+home=$(getent passwd "$owner" | cut -d: -f6)
+sddmhome=$(getent passwd sddm | cut -d: -f6)
+[ -n "$sddmhome" ] || { echo "no 'sddm' user on this system: is SDDM your login manager?" >&2; exit 1; }
+
+breeze=/usr/share/sddm/themes/breeze
+theme=$D/usr/share/sddm/themes/desk-paper
+login=$D/usr/local/share/desk-paper-login
+conf=$D/etc/sddm.conf.d/10-desk-paper.conf
+face=$D/usr/share/sddm/faces/$owner.face.icon
+plasma=$D/usr/share/plasma/desktoptheme/desk-paper-login
+colours=$D$sddmhome/.config/kdeglobals
+plasmarc=$D$sddmhome/.config/plasmarc
+[ "$(id -u)" = 0 ] || { echo "run with sudo" >&2; exit 1; }
+
+if [ "${1:-}" = remove ]; then
+  # the picture beside the name goes only if this script made it
+  [ -f "$theme/.face-by-desk-paper" ] && rm -f "$face"
+  rm -rf "$theme" "$plasma"
+  rm -f "$conf"
+  for f in "$colours" "$plasmarc"; do
+    if [ -f "$f.before-desk-paper" ]; then mv -f "$f.before-desk-paper" "$f"; else rm -f "$f"; fi
+  done
+  echo "Desk Paper login screen removed. $login is left in place; delete it if you like."
+  exit 0
+fi
+
+[ -f "$breeze/Main.qml" ] || { echo "Breeze's SDDM theme was not found in $breeze (package: sddm-theme-breeze, or plasma-workspace)" >&2; exit 1; }
+
+# 1. the theme: Breeze's screen as your system ships it, with our settings
+install -d "$theme/faces"
+install -m 644 "$breeze"/*.qml "$breeze"/*.svg "$theme/"
+[ -f "$breeze/faces/.face.icon" ] && install -m 644 "$breeze/faces/.face.icon" "$theme/faces/.face.icon"
+install -m 644 "$src/theme.conf" "$src/metadata.desktop" "$theme/"
+
+# 2. its picture of the desk, in a folder the desk-theme command may write to, so the login
+#    screen follows day and night
+install -d -o "$owner" -g "$(id -gn "$owner")" "$login"
+mode=$(cat "$home/.config/desk-theme/mode" 2>/dev/null || echo light)
+[ "$mode" = dark ] && wall=wood-desk-night.jpg || wall=wood-desk.jpg
+install -m 644 -o "$owner" -g "$(id -gn "$owner")" "$repo/wallpapers/DeskPaper/$wall" "$login/background.jpg"
+
+# 3. the greeter's colours (it runs as the sddm user and reads that user's settings)
+install -d -o sddm -g sddm "$D$sddmhome/.config"
+[ -f "$colours" ] && [ ! -f "$colours.before-desk-paper" ] && cp -p "$colours" "$colours.before-desk-paper"
+{ cat "$repo/color-schemes/DeskPaperDark.colors"; printf '\n[Icons]\nTheme=breeze-dark\n'; } > "$colours"
+chown sddm:sddm "$colours"; chmod 644 "$colours"
+
+# 4. the shapes the greeter draws its fields with take their colours from the Plasma style,
+#    and the stock one is Breeze blue: a style that is only a set of colours (every shape
+#    falls back to the stock one) puts the focus ring in amber
+install -d "$plasma"
+install -m 644 "$repo/color-schemes/DeskPaperDark.colors" "$plasma/colors"
+install -m 644 "$src/plasma-theme/metadata.json" "$plasma/metadata.json"
+[ -f "$plasmarc" ] && [ ! -f "$plasmarc.before-desk-paper" ] && cp -p "$plasmarc" "$plasmarc.before-desk-paper"
+printf '[Theme]\nname=desk-paper-login\n' > "$plasmarc"
+chown sddm:sddm "$plasmarc"; chmod 644 "$plasmarc"
+
+# 5. a picture beside the name, if you have none there: a paper disc with your initial
+#    (SDDM usually cannot read the one in your home folder). Yours is never replaced.
+if [ ! -e "$face" ] && command -v rsvg-convert >/dev/null 2>&1; then
+  initial=$(printf %s "$owner" | cut -c1 | tr '[:lower:]' '[:upper:]')
+  install -d "$(dirname "$face")"
+  sed "s/@INITIAL@/$initial/" "$src/face.svg.in" | rsvg-convert -f png -o "$face"
+  chmod 644 "$face"
+  : > "$theme/.face-by-desk-paper"
+  chmod 644 "$theme/.face-by-desk-paper"
+fi
+
+# 6. make it the theme
+install -d "$(dirname "$conf")"
+printf '[Theme]\nCurrent=desk-paper\n' > "$conf"
+chmod 644 "$conf"
+echo "Desk Paper login screen installed. It shows at the next logout or restart."

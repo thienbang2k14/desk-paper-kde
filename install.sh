@@ -80,7 +80,7 @@ if [ -n "$BREEZE" ]; then
     ln -sfn "$BREEZE/preferences/32/preferences-system-bluetooth-symbolic.svg" "$I/override/preferences-system-bluetooth.svg"
   # MacTahoe files these action icons under apps/ as colour pictures, which
   # would win over the Breeze line icons used by the menu and toolbars.
-  for n in system-suspend-hibernate system-hibernate debug-run tools-check-spelling; do
+  for n in system-suspend-hibernate system-hibernate system-switch-user system-lock-screen debug-run tools-check-spelling; do
     [ -f "$BREEZE/actions/22/$n.svg" ] && ln -sfn "$BREEZE/actions/22/$n.svg" "$I/override/$n.svg"
   done
 else
@@ -182,4 +182,5 @@ fi
 
 say "Done."
 [ "$APPLY" = 1 ] || note "Nothing on your desktop was changed. Run ./install.sh --apply (and --layout) when you are ready."
+note "Login screen (SDDM, optional, needs root):  sudo ./sddm/install.sh"
 note "Switch day / night:  desk-theme toggle   (or Meta+Shift+T, or the sun/moon key on the top bar)"

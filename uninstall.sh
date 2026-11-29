@@ -30,4 +30,5 @@ read -r -p "Continue? [y/N] " ok
 [ "$ok" = y ] || [ "$ok" = Y ] || { echo "Nothing removed."; exit 0; }
 for t in "${targets[@]}"; do [ -e "$t" ] || [ -L "$t" ] && rm -rf -- "$t"; done
 echo "Removed. The DSEG fonts in $DATA/fonts/DSEG were left in place."
+echo "If you installed the login screen, remove it with: sudo ./sddm/install.sh remove"
 echo "Also remove the Desk Paper lines from ~/.config/ghostty/config and ~/.zshrc if you added them."

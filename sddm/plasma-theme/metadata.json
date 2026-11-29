@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Desk Paper contributors" } ],
+        "Description": "Breeze's shapes in Desk Paper's night colours, for the SDDM login screen only",
+        "Id": "desk-paper-login",
+        "License": "MIT",
+        "Name": "Desk Paper Login",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

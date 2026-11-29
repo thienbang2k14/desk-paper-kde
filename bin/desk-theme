@@ -21,4 +21,7 @@ mkdir -p "$(dirname "$state")"
 echo "$want" > "$state"
 plasma-apply-colorscheme "$scheme" >/dev/null 2>&1
 plasma-apply-wallpaperimage "$wall" >/dev/null 2>&1
+# The SDDM login screen (sddm/install.sh), if installed, shows the same desk; it reads its picture from here.
+login=/usr/local/share/desk-paper-login
+[ -w "$login" ] && cp -f "$wall" "$login/background.jpg"
 echo "$want"

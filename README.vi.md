@@ -28,6 +28,7 @@ không bắt buộc và không nằm trong repo này.
 | **Hình nền** | Cùng một mặt bàn gỗ (vẽ bằng thuật toán), ban ngày và dưới ánh đèn |
 | **Bộ icon** `DeskPaper` | Lớp bọc mỏng: icon màu MacTahoe nếu máy có, icon nét Breeze cho mọi thứ dạng biểu tượng |
 | **`desk-theme`** | Chuyển màu, hình nền và terminal giữa ngày và đêm |
+| **Màn hình đăng nhập** *(tuỳ chọn)* | Cùng bàn gỗ và màu ban đêm trên màn hình đăng nhập SDDM |
 | **Theme Ghostty** *(tuỳ chọn)* | Trang vở kẻ dòng, ngày và đêm, đổi ngay theo màn hình |
 | **Lớp màu powerlevel10k** *(tuỳ chọn)* | Màu prompt như màu mực, theo ngày / đêm |
 
@@ -70,6 +71,22 @@ Không cần quyền root và không đụng tới gì ngoài thư mục home.
 | `--all` | `--apply --layout --ghostty --zsh` |
 
 Sau `--apply`, đăng xuất rồi đăng nhập lại một lần để mọi ứng dụng nhận bộ icon.
+
+### Màn hình đăng nhập (tuỳ chọn, cần quyền root)
+
+```sh
+sudo ./sddm/install.sh           # gỡ bằng: sudo ./sddm/install.sh remove
+```
+
+Chỉ dành cho SDDM. Lệnh này đặt bàn gỗ và màu ban đêm của Desk Paper lên màn hình đăng nhập
+Breeze (chép từ máy bạn), và có hiệu lực ở lần đăng xuất hoặc khởi động lại tiếp theo. Bàn gỗ
+đổi theo ngày và đêm: `desk-theme` cập nhật ảnh nền. Nếu SDDM chưa có ảnh đại diện cho bạn,
+một đĩa giấy mang chữ cái đầu tên đăng nhập được tạo; ảnh có sẵn không bao giờ bị thay.
+
+Đây là phần duy nhất ghi ra ngoài thư mục home: `/usr/share/sddm/themes/desk-paper`,
+`/usr/share/plasma/desktoptheme/desk-paper-login`, `/usr/share/sddm/faces/<bạn>.face.icon`,
+`/etc/sddm.conf.d/10-desk-paper.conf`, `/usr/local/share/desk-paper-login`, cùng `kdeglobals`
+và `plasmarc` trong `.config` của người dùng `sddm` (bản cũ được giữ lại và `remove` trả về).
 
 ## Ngày và đêm
 

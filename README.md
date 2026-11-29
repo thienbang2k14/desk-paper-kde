@@ -28,6 +28,7 @@ which is optional and not part of this repository.
 | **Wallpapers** | The same procedurally drawn wooden desk, by day and by lamplight |
 | **Icon theme** `DeskPaper` | A thin wrapper: MacTahoe colour icons if you have them, Breeze line icons for everything symbolic (they recolour for both paper windows and the dark bar) |
 | **`desk-theme`** | Switches colours, wallpaper and terminal between day and night |
+| **Login screen** *(optional)* | The same desk and night colours on the SDDM login screen |
 | **Ghostty theme** *(optional)* | Ruled notebook page, day and night, switching live with the desktop |
 | **powerlevel10k overlay** *(optional)* | Prompt colours as inks, following day / night |
 
@@ -70,6 +71,23 @@ Nothing needs root and nothing outside your home directory is touched.
 | `--all` | `--apply --layout --ghostty --zsh` |
 
 After `--apply`, log out and in once so every app picks up the icon theme.
+
+### Login screen (optional, needs root)
+
+```sh
+sudo ./sddm/install.sh           # undo with: sudo ./sddm/install.sh remove
+```
+
+For SDDM only. It puts the wooden desk and Desk Paper's night colours on Breeze's login
+screen, which it copies from your system, and it shows at the next logout or restart. The
+desk follows day and night: `desk-theme` updates its picture. If SDDM has no picture for
+you, a paper disc with your initial is made; an existing one is never replaced.
+
+This is the one part that writes outside your home directory:
+`/usr/share/sddm/themes/desk-paper`, `/usr/share/plasma/desktoptheme/desk-paper-login`,
+`/usr/share/sddm/faces/<you>.face.icon`, `/etc/sddm.conf.d/10-desk-paper.conf`,
+`/usr/local/share/desk-paper-login`, and `kdeglobals` and `plasmarc` in the `sddm` user's
+`.config` (earlier copies are kept and put back by `remove`).
 
 ## Day and night
 

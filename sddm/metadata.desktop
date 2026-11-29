@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Desk Paper
+Description=The wooden desk of the Desk Paper look, with its night colours, behind Breeze's login screen
+Author=KDE Visual Design Group (Breeze login screen); Desk Paper contributors (desk and colours)
+License=CC-BY-SA
+Type=sddm-theme
+Version=0.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=desk-paper
+Theme-API=2.0
+QtVersion=6
