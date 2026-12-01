@@ -33,4 +33,33 @@ if [ -w "$login" ]; then
     { cat "$colours"; printf '\n[Icons]\nTheme=%s\n' "$icons"; } > "$login/kdeglobals"
   fi
 fi
+# LibreOffice follows the system into night mode and paints the page dark, but most
+# spreadsheets and documents fix their text to black, so the text disappears. At night turn
+# on LibreOffice's "use automatic font colour for screen display" (Accessibility), which
+# ignores fixed text colours on screen and picks light text on dark cells; by day turn it
+# off so coloured text shows as written. Printing and the files themselves are unchanged.
+# LibreOffice rewrites this file when it quits, so skip while it runs.
+lo="$HOME/.config/libreoffice/4/user/registrymodifications.xcu"
+if [ -w "$lo" ] && ! pgrep -x soffice.bin >/dev/null 2>&1 && command -v python3 >/dev/null; then
+  python3 - "$lo" "$want" <<'PY' || echo "desk-theme: could not update LibreOffice colours" >&2
+import re, sys
+path, mode = sys.argv[1], sys.argv[2]
+s = open(path, encoding="utf-8").read()
+# Drop the paper-white page colours an earlier desk-theme wrote; the page follows the theme.
+base = ("/org.openoffice.Office.UI/ColorScheme/ColorSchemes/"
+        "org.openoffice.Office.UI:ColorScheme['COLOR_SCHEME_LIBREOFFICE_AUTOMATIC']/")
+for entry in ("DocColor", "FontColor", "CalcGrid"):
+    s = re.sub(r'<item oor:path="%s"><prop oor:name="Dark"[^>]*>.*?</item>\n?'
+               % re.escape(base + entry), "", s, flags=re.S)
+acc = "/org.openoffice.Office.Common/Accessibility"
+item = ('<item oor:path="%s"><prop oor:name="IsAutomaticFontColor" oor:op="fuse">'
+        '<value>%s</value></prop></item>' % (acc, "true" if mode == "dark" else "false"))
+pat = re.compile(r'<item oor:path="%s"><prop oor:name="IsAutomaticFontColor"[^>]*>.*?</item>'
+                 % re.escape(acc), re.S)
+s, n = pat.subn(lambda m: item, s)
+if n == 0:
+    s = s.replace("</oor:items>", item + "\n</oor:items>", 1)
+open(path, "w", encoding="utf-8").write(s)
+PY
+fi
 echo "$want"
