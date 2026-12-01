@@ -65,7 +65,7 @@ Nothing needs root and nothing outside your home directory is touched.
 | --- | --- |
 | *(none)* | Install files only |
 | `--apply` | Apply colour scheme, Plasma style, icon theme, wallpaper; window buttons on the left, thin borders |
-| `--layout` | Add the Desk Paper top bar and dock. **Your existing panels are kept** — remove the ones you no longer want (right-click → *Show Panel Configuration* → *Remove Panel*) |
+| `--layout` | Add the Desk Paper top bar and dock. Running it again replaces the Desk Paper bar and dock it made before (the dock keeps your pinned apps). **Your other panels are kept** — remove the ones you no longer want (right-click → *Show Panel Configuration* → *Remove Panel*) |
 | `--ghostty` | Install the Ghostty themes. Your `config` is not edited; copy the lines from `~/.config/ghostty/desk-paper.config.example` |
 | `--zsh` | Install `~/.p10k-desk-paper.zsh`. Your `.zshrc` is not edited; the installer prints the one line to add |
 | `--no-fonts` | Skip downloading the DSEG fonts |

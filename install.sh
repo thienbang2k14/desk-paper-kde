@@ -16,7 +16,8 @@ Usage: ./install.sh [options]
 With no options the files are installed and nothing on your desktop changes.
 
   --apply      switch to the Desk Paper colours, Plasma style, icons and wallpaper
-  --layout     add the Desk Paper top bar and dock (existing panels are kept)
+  --layout     add the Desk Paper top bar and dock (replaces an earlier Desk Paper pair;
+               other panels are kept)
   --ghostty    install the Ghostty themes (your Ghostty config is not edited)
   --zsh        install the powerlevel10k colour overlay (your .zshrc is not edited)
   --no-fonts   do not download the DSEG LED fonts
@@ -166,7 +167,7 @@ if [ "$LAYOUT" = 1 ]; then
   else
     js=$(sed "s|@KICKOFF_ICON@|$KICK|g" "$HERE/plasma/layout.js")
     if ids=$("$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$js"); then
-      note "created panels: $ids — your old panels are still there; remove the ones you no longer want"
+      note "created panels: $ids — an earlier Desk Paper bar and dock were replaced; other panels are still there"
     else warn "Plasma refused the layout script"; fi
   fi
 fi
