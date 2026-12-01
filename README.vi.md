@@ -65,7 +65,7 @@ Không cần quyền root và không đụng tới gì ngoài thư mục home.
 | --- | --- |
 | *(không có)* | Chỉ chép file |
 | `--apply` | Áp dụng bảng màu, Plasma style, bộ icon, hình nền; nút cửa sổ bên trái, viền mỏng |
-| `--layout` | Thêm thanh trên và dock Desk Paper. **Panel cũ của bạn vẫn được giữ** — tự xoá cái không dùng nữa (chuột phải → *Show Panel Configuration* → *Remove Panel*) |
+| `--layout` | Thêm thanh trên và dock Desk Paper. Chạy lại sẽ thay thanh trên và dock Desk Paper đã tạo lần trước (dock giữ nguyên các app đã ghim). **Các panel khác của bạn vẫn được giữ** — tự xoá cái không dùng nữa (chuột phải → *Show Panel Configuration* → *Remove Panel*) |
 | `--ghostty` | Cài theme Ghostty. File `config` không bị sửa; chép các dòng trong `~/.config/ghostty/desk-paper.config.example` |
 | `--zsh` | Cài `~/.p10k-desk-paper.zsh`. `.zshrc` không bị sửa; trình cài in ra một dòng cần thêm |
 | `--no-fonts` | Không tải font DSEG |
