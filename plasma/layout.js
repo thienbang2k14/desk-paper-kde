@@ -18,7 +18,10 @@ function island(panel) { return add(panel, LED, { mode: "island", glass: true, s
 var bar = new Panel;
 bar.location = "top";
 bar.height = 56;
-bar.floating = true;
+// Not floating: a floating panel keeps its 16px floating gap as part of its click area, which
+// overlaps the title bar of maximized windows (they start right under the panel), so clicks on
+// the window buttons there went to the launcher instead. The islands give the floating look.
+bar.floating = false;
 island(bar); add(bar, "org.kde.plasma.kickoff", { icon: "@KICKOFF_ICON@" });
 island(bar); add(bar, "org.kde.plasma.appmenu", { compactView: false });
 add(bar, LED, { mode: "gap" });
