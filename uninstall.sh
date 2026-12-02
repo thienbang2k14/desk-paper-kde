@@ -22,6 +22,11 @@ targets=(
   "$CONF/ghostty/desk/ruled.png"
   "$CONF/ghostty/desk/ruled-dark.png"
   "$CONF/ghostty/desk-paper.config.example"
+  "$DATA/konsole/DeskPaper.colorscheme"
+  "$DATA/konsole/DeskPaperDark.colorscheme"
+  "$DATA/konsole/Desk Paper.profile"
+  "$DATA/konsole/Desk Paper Dark.profile"
+  "$DATA/konsole/desk"
   "$HOME/.p10k-desk-paper.zsh"
 )
 echo "This will delete:"
@@ -31,4 +36,5 @@ read -r -p "Continue? [y/N] " ok
 for t in "${targets[@]}"; do [ -e "$t" ] || [ -L "$t" ] && rm -rf -- "$t"; done
 echo "Removed. The DSEG fonts in $DATA/fonts/DSEG were left in place."
 echo "If you installed the login screen, remove it with: sudo ./sddm/install.sh remove"
+echo "Pick another default profile in Konsole (Settings -> Manage Profiles) if it was Desk Paper."
 echo "Also remove the Desk Paper lines from ~/.config/ghostty/config and ~/.zshrc if you added them."

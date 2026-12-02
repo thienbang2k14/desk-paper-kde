@@ -31,6 +31,7 @@ which is optional and not part of this repository.
 | **`desk-theme`** | Switches colours, wallpaper and terminal between day and night |
 | **Login screen** *(optional)* | The same desk and colours on the SDDM login screen, following day and night |
 | **Ghostty theme** *(optional)* | Ruled notebook page, day and night, switching live with the desktop |
+| **Konsole profiles** *(optional)* | The same ruled page and inks for KDE's own terminal, switched by `desk-theme` |
 | **powerlevel10k overlay** *(optional)* | Prompt colours as inks, following day / night |
 
 ## Requirements
@@ -57,7 +58,7 @@ cd desk-paper-kde
 ./install.sh --layout   # add the top bar and the dock
 ```
 
-Or everything at once, including the Ghostty and zsh parts: `./install.sh --all`.
+Or everything at once, including the Ghostty, Konsole and zsh parts: `./install.sh --all`.
 
 Nothing needs root and nothing outside your home directory is touched.
 
@@ -67,9 +68,10 @@ Nothing needs root and nothing outside your home directory is touched.
 | `--apply` | Apply colour scheme, Plasma style, icon theme, wallpaper; window buttons on the left, thin borders |
 | `--layout` | Add the Desk Paper top bar and dock. Running it again replaces the Desk Paper bar and dock it made before (the dock keeps your pinned apps). **Your other panels are kept** — remove the ones you no longer want (right-click → *Show Panel Configuration* → *Remove Panel*) |
 | `--ghostty` | Install the Ghostty themes. Your `config` is not edited; copy the lines from `~/.config/ghostty/desk-paper.config.example` |
+| `--konsole` | Install the Konsole profiles `Desk Paper` / `Desk Paper Dark` and their colour schemes, and make the one for the current mode Konsole's default profile |
 | `--zsh` | Install `~/.p10k-desk-paper.zsh`. Your `.zshrc` is not edited; the installer prints the one line to add |
 | `--no-fonts` | Skip downloading the DSEG fonts |
-| `--all` | `--apply --layout --ghostty --zsh` |
+| `--all` | `--apply --layout --ghostty --konsole --zsh` |
 
 After `--apply`, log out and in once so every app picks up the icon theme.
 
@@ -108,7 +110,7 @@ desk-theme toggle     # or: desk-theme light | dark | status
 
 What follows the switch: the colour scheme (so Qt, KDE and Breeze-GTK apps and window frames),
 the wallpaper, Ghostty (through the desktop's "prefer dark" setting, as do browsers and other
-apps that honour it), and the zsh prompt at its next line. The top bar and dock are dark
+apps that honour it), Konsole sessions on a Desk Paper profile, and the zsh prompt at its next line. The top bar and dock are dark
 instruments in both modes and do not change.
 
 A Ghostty window that was already open when you first installed the theme needs one config
@@ -160,6 +162,13 @@ Colours and sizes are the constants at the top of each script. Bump `Version` in
 magick -size 4000x$H xc:none -fill '#b9c9d6' -draw "rectangle 0,5 3999,5" \
        -fill '#dea096' -draw "rectangle 22,0 22,$((H-1))" ruled.png        # night: #2b3540 / #5c2f29
 ```
+
+**Ruled paper (Konsole).** The Konsole profiles use the same 24 px tile. `MesloLGS NF` at 12 pt
+is 21 px tall, so the profiles add `LineSpacing=3`; `TerminalMargin=32` (8 mod 24, like
+Ghostty's top padding) keeps the rules just above each row and the text right of the red margin.
+With another font or size, change `LineSpacing` in `konsole/*.profile` so a row is 24 px again,
+or make a new tile. Konsole draws the tile in device pixels, so on a scaled screen remake it at
+the scaled row height.
 
 **Panel sizes.** `plasma/layout.js` uses a 56 px bar and a 65 px dock (logical pixels), tuned on a
 4K screen at 200 %. Change `height` there, or in each panel's edit mode.

@@ -2,6 +2,7 @@
 # desk-theme [light|dark|toggle|status] — switch the whole Desk Paper look between day and night.
 #   colour scheme  -> Qt/KDE apps, window frames, GTK apps, and (through the desktop portal)
 #                     Ghostty, Chrome and anything else that follows "prefer dark"
+#   Konsole        -> open sessions on the Desk Paper profiles, and the default profile
 #   wallpaper      -> the same wooden desk, lamp-lit at night
 #   login screen   -> the SDDM screen from sddm/install.sh, if you installed it
 #   mode file      -> ~/.config/desk-theme/mode, read by the zsh prompt and the top-bar clock popup
@@ -32,6 +33,32 @@ if [ -w "$login" ]; then
     cp -f "$colours" "$login/colors"
     { cat "$colours"; printf '\n[Icons]\nTheme=%s\n' "$icons"; } > "$login/kdeglobals"
   fi
+fi
+# Konsole has no light / dark switch of its own, so swap the profile: every open session on
+# "Desk Paper" or "Desk Paper Dark" moves to the one for the new mode (sessions on other
+# profiles are left alone), and if a Desk Paper profile is the default, new windows get the
+# matching one too.
+if [ "$want" = dark ]; then kprof="Desk Paper Dark"; else kprof="Desk Paper"; fi
+krc="$HOME/.config/konsolerc"
+if [ -f "$krc" ] && grep -q '^DefaultProfile=Desk Paper' "$krc" && command -v kwriteconfig6 >/dev/null; then
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$kprof.profile"
+fi
+qdbus=""; for q in qdbus6 qdbus-qt6 qdbus; do command -v "$q" >/dev/null && { qdbus=$q; break; }; done
+if [ -n "$qdbus" ]; then
+  for svc in $("$qdbus" 2>/dev/null | grep -o 'org\.kde\.konsole[-0-9]*'); do
+    for s in $("$qdbus" "$svc" 2>/dev/null | grep '^/Sessions/[0-9]'); do
+      # profile() is empty until a profile was set over D-Bus; then fall back to the marker
+      # the Desk Paper profiles put in the shell's environment.
+      p=$("$qdbus" "$svc" "$s" org.kde.konsole.Session.profile 2>/dev/null)
+      if [ -z "$p" ]; then
+        pid=$("$qdbus" "$svc" "$s" org.kde.konsole.Session.processId 2>/dev/null)
+        [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/environ" 2>/dev/null | grep -qx 'DESK_PAPER_KONSOLE=1' && p="Desk Paper"
+      fi
+      case "$p" in
+        "Desk Paper"|"Desk Paper Dark") "$qdbus" "$svc" "$s" org.kde.konsole.Session.setProfile "$kprof" >/dev/null 2>&1 ;;
+      esac
+    done
+  done
 fi
 # LibreOffice follows the system into night mode and paints the page dark, but most
 # spreadsheets and documents fix their text to black, so the text disappears. At night turn

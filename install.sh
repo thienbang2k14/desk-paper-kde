@@ -8,7 +8,7 @@ CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 BIN="$HOME/.local/bin"
 DSEG_URL="https://github.com/keshikan/DSEG/releases/download/v0.46/fonts-DSEG_v046.zip"
 
-APPLY=0 LAYOUT=0 GHOSTTY=0 ZSH=0 FONTS=1
+APPLY=0 LAYOUT=0 GHOSTTY=0 KONSOLE=0 ZSH=0 FONTS=1
 usage() {
   cat <<USAGE
 Usage: ./install.sh [options]
@@ -19,16 +19,18 @@ With no options the files are installed and nothing on your desktop changes.
   --layout     add the Desk Paper top bar and dock (replaces an earlier Desk Paper pair;
                other panels are kept)
   --ghostty    install the Ghostty themes (your Ghostty config is not edited)
+  --konsole    install the Konsole profiles and colour schemes, and make Desk Paper
+               Konsole's default profile
   --zsh        install the powerlevel10k colour overlay (your .zshrc is not edited)
   --no-fonts   do not download the DSEG LED fonts
-  --all        --apply --layout --ghostty --zsh
+  --all        --apply --layout --ghostty --konsole --zsh
   -h, --help   this text
 USAGE
 }
 for a in "$@"; do
   case "$a" in
-    --apply) APPLY=1 ;; --layout) LAYOUT=1 ;; --ghostty) GHOSTTY=1 ;; --zsh) ZSH=1 ;;
-    --no-fonts) FONTS=0 ;; --all) APPLY=1 LAYOUT=1 GHOSTTY=1 ZSH=1 ;;
+    --apply) APPLY=1 ;; --layout) LAYOUT=1 ;; --ghostty) GHOSTTY=1 ;; --konsole) KONSOLE=1 ;; --zsh) ZSH=1 ;;
+    --no-fonts) FONTS=0 ;; --all) APPLY=1 LAYOUT=1 GHOSTTY=1 KONSOLE=1 ZSH=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown option: $a" >&2; usage >&2; exit 2 ;;
   esac
@@ -134,6 +136,21 @@ if [ "$GHOSTTY" = 1 ]; then
   cp "$HERE/ghostty/titlebar-desk.css" "$HERE/ghostty/titlebar-desk-dark.css" "$G/"
   cp "$HERE/ghostty/config.example" "$G/desk-paper.config.example"
   note "now add the lines from $G/desk-paper.config.example to $G/config"
+fi
+
+if [ "$KONSOLE" = 1 ]; then
+  say "Konsole profiles"
+  K="$DATA/konsole"; mkdir -p "$K/desk"
+  for f in "$HERE/konsole/"*.colorscheme; do sed "s|@KONSOLE_DIR@|$K|g" "$f" > "$K/$(basename "$f")"; done
+  cp "$HERE/konsole/"*.profile "$K/"
+  cp "$HERE/ghostty/desk/"*.png "$K/desk/"
+  if [ "$(cat "$CONF/desk-theme/mode")" = dark ]; then kp="Desk Paper Dark"; else kp="Desk Paper"; fi
+  if have kwriteconfig6; then
+    kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$kp.profile"
+    note "default profile: $kp (new Konsole windows); open ones: Settings -> Switch Profile"
+  fi
+  fc-list : family 2>/dev/null | grep 'MesloLGS NF' >/dev/null ||
+    note "the profiles use the MesloLGS NF font (from powerlevel10k); set another in the profile if you like"
 fi
 
 if [ "$ZSH" = 1 ]; then

@@ -31,6 +31,7 @@ không bắt buộc và không nằm trong repo này.
 | **`desk-theme`** | Chuyển màu, hình nền và terminal giữa ngày và đêm |
 | **Màn hình đăng nhập** *(tuỳ chọn)* | Cùng bàn gỗ và màu trên màn hình đăng nhập SDDM, đổi theo ngày và đêm |
 | **Theme Ghostty** *(tuỳ chọn)* | Trang vở kẻ dòng, ngày và đêm, đổi ngay theo màn hình |
+| **Profile Konsole** *(tuỳ chọn)* | Cùng trang vở kẻ dòng và màu mực cho terminal mặc định của KDE, đổi theo `desk-theme` |
 | **Lớp màu powerlevel10k** *(tuỳ chọn)* | Màu prompt như màu mực, theo ngày / đêm |
 
 ## Yêu cầu
@@ -57,7 +58,7 @@ cd desk-paper-kde
 ./install.sh --layout   # thêm thanh trên và dock
 ```
 
-Hoặc làm hết một lần, gồm cả phần Ghostty và zsh: `./install.sh --all`.
+Hoặc làm hết một lần, gồm cả phần Ghostty, Konsole và zsh: `./install.sh --all`.
 
 Không cần quyền root và không đụng tới gì ngoài thư mục home.
 
@@ -67,9 +68,10 @@ Không cần quyền root và không đụng tới gì ngoài thư mục home.
 | `--apply` | Áp dụng bảng màu, Plasma style, bộ icon, hình nền; nút cửa sổ bên trái, viền mỏng |
 | `--layout` | Thêm thanh trên và dock Desk Paper. Chạy lại sẽ thay thanh trên và dock Desk Paper đã tạo lần trước (dock giữ nguyên các app đã ghim). **Các panel khác của bạn vẫn được giữ** — tự xoá cái không dùng nữa (chuột phải → *Show Panel Configuration* → *Remove Panel*) |
 | `--ghostty` | Cài theme Ghostty. File `config` không bị sửa; chép các dòng trong `~/.config/ghostty/desk-paper.config.example` |
+| `--konsole` | Cài profile Konsole `Desk Paper` / `Desk Paper Dark` và bảng màu đi kèm, đặt profile ứng với chế độ hiện tại làm mặc định |
 | `--zsh` | Cài `~/.p10k-desk-paper.zsh`. `.zshrc` không bị sửa; trình cài in ra một dòng cần thêm |
 | `--no-fonts` | Không tải font DSEG |
-| `--all` | `--apply --layout --ghostty --zsh` |
+| `--all` | `--apply --layout --ghostty --konsole --zsh` |
 
 Sau `--apply`, đăng xuất rồi đăng nhập lại một lần để mọi ứng dụng nhận bộ icon.
 
@@ -107,7 +109,7 @@ desk-theme toggle     # hoặc: desk-theme light | dark | status
 
 Những thứ đổi theo: bảng màu (ứng dụng Qt, KDE, Breeze-GTK và khung cửa sổ), hình nền, Ghostty
 (qua thiết lập "prefer dark" của hệ thống, trình duyệt và các ứng dụng tôn trọng thiết lập này
-cũng vậy), và prompt zsh ở dòng kế tiếp. Thanh trên và dock vốn là thiết bị tối nên giữ nguyên
+cũng vậy), các phiên Konsole đang dùng profile Desk Paper, và prompt zsh ở dòng kế tiếp. Thanh trên và dock vốn là thiết bị tối nên giữ nguyên
 ở cả hai chế độ.
 
 Cửa sổ Ghostty đang mở sẵn lúc bạn mới cài theme cần nạp lại cấu hình một lần (`Ctrl+Shift+,`)
